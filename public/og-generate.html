@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8" />
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1200px; height: 630px; overflow: hidden; }
+
+  .card {
+    width: 1200px;
+    height: 630px;
+    position: relative;
+    font-family: 'Georgia', serif;
+  }
+
+  .bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=1200&h=630&fit=crop');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      135deg,
+      rgba(30, 35, 15, 0.82) 0%,
+      rgba(50, 60, 20, 0.65) 60%,
+      rgba(20, 25, 10, 0.75) 100%
+    );
+  }
+
+  .content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 70px 80px;
+  }
+
+  .tag {
+    font-size: 13px;
+    font-family: 'Georgia', serif;
+    letter-spacing: 0.18em;
+    color: #b8ca7a;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+  }
+
+  .title {
+    font-size: 72px;
+    font-weight: normal;
+    color: #fff;
+    line-height: 1.1;
+    letter-spacing: -1px;
+    margin-bottom: 24px;
+  }
+
+  .title span {
+    color: #c8d87a;
+  }
+
+  .desc {
+    font-size: 20px;
+    color: rgba(255,255,255,0.75);
+    line-height: 1.6;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    max-width: 620px;
+    margin-bottom: 40px;
+    font-weight: 300;
+  }
+
+  .pills {
+    display: flex;
+    gap: 10px;
+  }
+
+  .pill {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 14px;
+    font-family: 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    padding: 8px 18px;
+    border-radius: 999px;
+  }
+
+  .bottom-right {
+    position: absolute;
+    bottom: 48px;
+    right: 72px;
+    text-align: right;
+  }
+
+  .logo {
+    font-size: 28px;
+    font-family: 'Georgia', serif;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 3px;
+  }
+
+  .url {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    font-family: sans-serif;
+    margin-top: 4px;
+    letter-spacing: 0.05em;
+  }
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="card">
+    <div class="bg"></div>
+    <div class="overlay"></div>
+    <div class="content">
+      <div class="tag">Pause for Paws</div>
+      <div class="title"><span>PAWSE</span></div>
+      <div class="desc">입양을 기다리는 동물과 새로운 가족을 연결하고,<br />봉사와 후원으로 따뜻한 손길이 닿을 수 있도록.</div>
+      <div class="pills">
+        <div class="pill">🐾 입양하기</div>
+        <div class="pill">🤝 봉사하기</div>
+        <div class="pill">💚 후원하기</div>
+        <div class="pill">🔍 제보하기</div>
+      </div>
+    </div>
+    <div class="bottom-right">
+      <div class="logo">PAWSE</div>
+      <div class="url">pawse.vercel.app</div>
+    </div>
+  </div>
+</body>
+</html>
