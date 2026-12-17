@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import './Animals.css'
 import './SearchFilter.css'
 
@@ -31,12 +31,31 @@ export default function Animals() {
   const [animals, setAnimals] = useState([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
-  const [region, setRegion] = useState('전체')
-  const [kind, setKind] = useState('전체')
-  const [sex, setSex] = useState('전체')
-  const [ageGroup, setAgeGroup] = useState('전체')
-  const [page, setPage] = useState(1)
+  const [searchParams, setSearchParams] = useSearchParams()
   const navigate = useNavigate()
+
+  const region   = searchParams.get('region')   ?? '전체'
+  const kind     = searchParams.get('kind')     ?? '전체'
+  const sex      = searchParams.get('sex')      ?? '전체'
+  const ageGroup = searchParams.get('ageGroup') ?? '전체'
+  const page     = parseInt(searchParams.get('page') ?? '1')
+
+  const setFilter = (key, value) => {
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev)
+      next.set(key, value)
+      next.set('page', '1')
+      return next
+    }, { replace: true })
+  }
+
+  const setPage = (p) => {
+    setSearchParams(prev => {
+      const next = new URLSearchParams(prev)
+      next.set('page', String(typeof p === 'function' ? p(page) : p))
+      return next
+    }, { replace: true })
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -108,29 +127,29 @@ export default function Animals() {
       <div className="search-filters">
         <div className="filter-wrap">
           <span className="filter-label">지역</span>
-          <select value={region} onChange={e => { setRegion(e.target.value); setPage(1) }}>
+          <select value={region} onChange={e => setFilter('region', e.target.value)}>
             {regions.map(r => <option key={r}>{r}</option>)}
           </select>
         </div>
         <div className="filter-wrap">
           <span className="filter-label">종류</span>
-          <select value={kind} onChange={e => { setKind(e.target.value); setPage(1) }}>
+          <select value={kind} onChange={e => setFilter('kind', e.target.value)}>
             {['전체', '개', '고양이', '기타'].map(k => <option key={k}>{k}</option>)}
           </select>
         </div>
         <div className="filter-wrap">
           <span className="filter-label">성별</span>
-          <select value={sex} onChange={e => { setSex(e.target.value); setPage(1) }}>
+          <select value={sex} onChange={e => setFilter('sex', e.target.value)}>
             {['전체', '수컷', '암컷'].map(s => <option key={s}>{s}</option>)}
           </select>
         </div>
         <div className="filter-wrap">
           <span className="filter-label">나이</span>
-          <select value={ageGroup} onChange={e => { setAgeGroup(e.target.value); setPage(1) }}>
+          <select value={ageGroup} onChange={e => setFilter('ageGroup', e.target.value)}>
             {['전체', '1살 미만', '1-3살', '3-7살', '7살 이상'].map(g => <option key={g}>{g}</option>)}
           </select>
         </div>
-        <button className="filter-reset" onClick={() => { setRegion('전체'); setKind('전체'); setSex('전체'); setAgeGroup('전체'); setPage(1) }}>초기화</button>
+        <button className="filter-reset" onClick={() => setSearchParams({}, { replace: true })}>초기화</button>
       </div>
 
       {filtered.length === 0 ? (
