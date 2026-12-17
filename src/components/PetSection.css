@@ -1,0 +1,51 @@
+.pet-section-wrap {
+  background: #f7f2ea;
+}
+
+.pet-tabs {
+  display: flex;
+  gap: 12px;
+  padding: 0 48px 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pet-tab {
+  padding: 12px 28px;
+  border-radius: 999px;
+  border: 2px solid #d8e0c8;
+  background: #fff;
+  color: #888;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.pet-tab:hover {
+  border-color: #6b7c42;
+  color: #6b7c42;
+}
+
+.pet-tab.active {
+  background: #6b7c42;
+  border-color: #6b7c42;
+  color: #fff;
+}
+
+@media (max-width: 1024px) {
+  .pet-tabs {
+    padding: 0 24px 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pet-tabs {
+    padding: 0 16px 20px;
+    flex-direction: column;
+  }
+
+  .pet-tab {
+    text-align: center;
+  }
+}
