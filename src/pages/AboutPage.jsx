@@ -18,7 +18,7 @@ export default function AboutPage() {
       <main className="about-main">
         <section className="about-hero">
           <div className="about-hero-tag">ABOUT <span className="en-word">PAWSE</span></div>
-          <h1>동물을 위한 작은 연결,<br /><span className="en-word">PAWSE</span>가 만들어갑니다.</h1>
+          <h1>동물을 위한 작은 연결,<br /><span className="en-word">PAWSE</span>가 만들어갑니다</h1>
           <p>PAWSE는 유기동물 입양, 실종 동물 제보, 봉사 연결, 후원을 한 곳에서 이어주는 플랫폼입니다.</p>
         </section>
 

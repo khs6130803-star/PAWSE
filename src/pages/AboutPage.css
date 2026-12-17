@@ -236,4 +236,16 @@
   .about-values-grid { grid-template-columns: 1fr; }
   .about-hero h1 { font-size: 28px; }
   .about-header { padding: 14px 20px; }
+
+  .about-data-head { display: none; }
+
+  .about-data-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 14px 16px;
+  }
+
+  .about-data-row code {
+    justify-self: start;
+  }
 }

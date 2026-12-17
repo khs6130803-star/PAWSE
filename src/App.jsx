@@ -33,7 +33,7 @@ function App() {
             onMouseEnter={() => setExploreOpen(true)}
             onMouseLeave={() => setExploreOpen(false)}
           >
-            <button className="nav-text-btn">EXPLORE</button>
+            <button className="nav-text-btn" onClick={() => setExploreOpen(o => !o)}>EXPLORE</button>
             {exploreOpen && (
               <div className="explore-dropdown">
                 {EXPLORE_ITEMS.map(item => (

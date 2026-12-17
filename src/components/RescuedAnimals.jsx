@@ -167,6 +167,7 @@ export default function RescuedAnimals() {
                     자세히 보기
                   </span>
                 </div>
+                <button className="animal-mobile-btn">자세히보기</button>
               </div>
             ))}
           </div>

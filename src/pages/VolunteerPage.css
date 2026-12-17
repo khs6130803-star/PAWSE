@@ -549,11 +549,25 @@
   .vol-hero-overlay h1 { font-size: 26px; }
   .vol-container { padding: 28px 16px; gap: 40px; }
   .vol-platform-grid { grid-template-columns: 1fr; }
-  .vol-org-grid { grid-template-columns: 1fr; }
-  .vol-live-grid { grid-template-columns: 1fr; }
+  .vol-org-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .vol-live-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .vol-filter-group { flex-direction: column; align-items: flex-start; }
   .vol-register-banner { padding: 24px 20px; }
   .vol-register-content { flex-direction: column; gap: 12px; }
+
+  /* 실시간봉사 카드 컴팩트 */
+  .vol-live-card { padding: 12px 12px; }
+  .vol-live-title { font-size: 12px; }
+  .vol-live-meta span { font-size: 11px; }
+  .vol-live-btn { padding: 7px; font-size: 11px; }
+
+  /* 동물보호단체 카드 컴팩트 */
+  .vol-org-card { padding: 14px 14px; }
+  .vol-org-top h3 { font-size: 13px; }
+  .vol-org-emoji { font-size: 22px; }
+  .vol-org-desc { font-size: 11px; }
+  .vol-org-types span { font-size: 10px; }
+  .vol-org-btn { padding: 8px; font-size: 11px; }
 }
 
 @media (max-width: 1024px) {

@@ -423,6 +423,7 @@
 
 .shelter-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
 }
 
@@ -605,7 +606,13 @@
   .donate-hero { height: 260px; }
   .donate-hero-overlay { padding: 24px 20px; }
   .donate-hero-overlay h1 { font-size: 28px; }
-  .shelter-grid { grid-template-columns: 1fr; }
+  .shelter-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .shelter-info { padding: 12px; }
+  .shelter-info h3 { font-size: 13px; }
+  .shelter-desc { font-size: 11px; }
+  .shelter-stats { display: none; }
+  .shelter-actions { gap: 4px; flex-direction: row; }
+  .shelter-btn-donate, .shelter-btn-call { font-size: 11px; padding: 6px 4px; text-align: center; flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .quiz-box { padding: 24px; }
   .donate-section { padding: 48px 16px; }
 }

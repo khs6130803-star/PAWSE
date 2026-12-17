@@ -163,6 +163,7 @@ export default function Animals() {
                     </a>
                   )}
                 </div>
+                <button className="animal-mobile-btn">자세히보기</button>
               </div>
             ))}
           </div>
