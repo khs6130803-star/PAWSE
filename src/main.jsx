@@ -13,6 +13,8 @@ import AboutPage from './pages/AboutPage.jsx'
 import ReportPage from './pages/ReportPage.jsx'
 import NotFoundPage from './pages/NotFoundPage.jsx'
 import FeedbackWidget from './components/FeedbackWidget.jsx'
+import ScrollToTop from './components/ScrollToTop.jsx'
+import Footer from './components/Footer.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -29,6 +31,8 @@ createRoot(document.getElementById('root')).render(
         <Route path="/rescue/:desertionNo" element={<RescueDetail />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
+      <ScrollToTop />
+      <Footer />
       <FeedbackWidget />
     </BrowserRouter>
   </StrictMode>,

@@ -404,6 +404,8 @@
   cursor: pointer;
   transition: all 0.12s;
   font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 .vol-chip:hover { border-color: #6b7c42; color: #6b7c42; }
 .vol-chip.active { background: #6b7c42; color: #fff; border-color: #6b7c42; }
@@ -550,9 +552,10 @@
 
 @media (max-width: 768px) {
   .vol-header { padding: 0 16px; }
-  .vol-hero { height: 240px; }
-  .vol-hero-overlay { padding: 24px 20px; }
-  .vol-hero-overlay h1 { font-size: 26px; }
+  .vol-hero { height: 260px; }
+  .vol-hero-overlay { padding: 16px 20px 20px; }
+  .vol-hero-overlay h1 { font-size: 22px; margin-bottom: 6px; }
+  .vol-hero-overlay p { font-size: 13px; margin-bottom: 14px; }
   .vol-container { padding: 28px 16px; gap: 40px; }
   .vol-platform-grid { grid-template-columns: 1fr; }
   .vol-org-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }

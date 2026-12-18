@@ -377,13 +377,23 @@ body {
 .mobile-menu-item:last-child { border-bottom: none; }
 .mobile-menu-item:hover { background: #f7f2ea; color: #6b7c42; }
 
+.mobile-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+}
+
 /* ───── 모바일 ───── */
 @media (max-width: 768px) {
-  .navbar { padding: 0 16px; height: 60px; }
+  .navbar { padding: 0 16px; height: 60px; gap: 8px; }
   .nav-links { display: none; }
-  .nav-actions { display: none; }
+  .nav-actions { display: flex; gap: 4px; margin-left: auto; }
+  .nav-text-btn { display: none; }
+  .nav-explore-wrap { display: none; }
   .hamburger-btn { display: flex; }
   .mobile-menu { display: flex; }
+  .mobile-overlay { display: block; }
   .hero { flex-direction: column; padding: 36px 16px 48px; gap: 32px; }
   .hero-left h1 { font-size: 36px; }
   .hero-right img { height: 300px; }

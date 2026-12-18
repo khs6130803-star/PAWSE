@@ -58,16 +58,28 @@ export default function Animals() {
   }
 
   useEffect(() => {
+    const CACHE_KEY = 'pawse_loss_v1'
+    const CACHE_TTL = 10 * 60 * 1000 // 10분
+
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(CACHE_KEY) || 'null')
+      if (cached && Date.now() - cached.ts < CACHE_TTL) {
+        setAnimals(cached.data)
+        setLoading(false)
+        return
+      }
+    } catch {}
+
     let cancelled = false
     const today = new Date()
     const past = new Date()
-    past.setMonth(past.getMonth() - 6)
+    past.setMonth(past.getMonth() - 3)
     const fmt = d => d.toISOString().slice(0,10).replace(/-/g,'')
 
     const params = new URLSearchParams({
       serviceKey: SERVICE_KEY,
       pageNo: 1,
-      numOfRows: 1000,
+      numOfRows: 300,
       _type: 'json',
       bgnde: fmt(past),
       endde: fmt(today),
@@ -79,10 +91,12 @@ export default function Animals() {
         if (cancelled) return
         const items = data?.response?.body?.items?.item
         const list = Array.isArray(items) ? items : items ? [items] : []
-        setAnimals(list.filter(a => a.popfile))
+        const filtered = list.filter(a => a.popfile)
+        try { sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: filtered })) } catch {}
+        setAnimals(filtered)
         setLoading(false)
       })
-      .catch(err => {
+      .catch(() => {
         if (cancelled) return
         setError('데이터를 불러오지 못했습니다.')
         setLoading(false)

@@ -12,9 +12,8 @@ const EXPLORE_ITEMS = [
 ]
 
 const NAV_MENU = [
-  { label: 'ABOUT', path: '/about' },
   ...EXPLORE_ITEMS.map(i => ({ label: i.label, path: i.path })),
-  { label: '제보하기', path: '/report' },
+  { label: 'ABOUT', path: '/about' },
 ]
 
 function App() {
@@ -66,13 +65,16 @@ function App() {
       </nav>
 
       {mobileOpen && (
-        <div className="mobile-menu">
-          {NAV_MENU.map(item => (
-            <div key={item.path} className="mobile-menu-item" onClick={() => goTo(item.path)}>
-              {item.label}
-            </div>
-          ))}
-        </div>
+        <>
+          <div className="mobile-overlay" onClick={() => setMobileOpen(false)} />
+          <div className="mobile-menu">
+            {NAV_MENU.map(item => (
+              <div key={item.path} className="mobile-menu-item" onClick={() => goTo(item.path)}>
+                {item.label}
+              </div>
+            ))}
+          </div>
+        </>
       )}
 
 

@@ -23,7 +23,6 @@ export default function RescueStats() {
         try {
           const res = await fetch(`/api/1543061/rescueAnimalStatsService/rescueAnimalStats?${params}`)
           const data = await res.json()
-          console.log(`통계 ${year}년:`, data)
           const items = data?.response?.body?.items?.item
           const list = Array.isArray(items) ? items : items ? [items] : []
           if (list.length > 0) {

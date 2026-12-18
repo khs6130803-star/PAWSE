@@ -340,7 +340,11 @@
   flex-wrap: wrap;
   margin-bottom: 28px;
   justify-content: center;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.region-filter::-webkit-scrollbar { display: none; }
 
 .region-pill {
   background: #f7f2ea;
@@ -351,6 +355,8 @@
   cursor: pointer;
   color: #555;
   transition: all 0.15s;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .region-pill.active {
@@ -371,11 +377,13 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid #e8e0d0;
-  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .shelter-img-wrap {
   position: relative;
+  flex-shrink: 0;
 }
 
 .shelter-img-wrap img {
@@ -386,18 +394,21 @@
 }
 
 .shelter-region-tag {
-  position: absolute;
-  top: 12px;
-  left: 12px;
+  display: inline-block;
   background: #6b7c42;
   color: #fff;
-  font-size: 12px;
-  padding: 4px 10px;
+  font-size: 11px;
+  padding: 3px 10px;
   border-radius: 999px;
+  margin-bottom: 8px;
+  align-self: flex-start;
 }
 
 .shelter-info {
   padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .shelter-info h3 {
@@ -426,6 +437,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  margin-top: auto;
+  padding-top: 12px;
 }
 
 .shelter-btn-donate {
@@ -462,6 +475,15 @@
   gap: 6px;
   margin-top: 36px;
   flex-wrap: wrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.shelter-pagination::-webkit-scrollbar { display: none; }
+
+@media (max-width: 768px) {
+  .shelter-pagination { flex-wrap: nowrap; justify-content: flex-start; padding-bottom: 4px; }
+  .page-btn { flex-shrink: 0; }
 }
 
 .page-btn {
@@ -603,12 +625,15 @@
 }
 
 @media (max-width: 768px) {
+  .region-filter { flex-wrap: nowrap; justify-content: flex-start; }
   .donate-header { padding: 0 16px; }
   .donate-hero { height: 260px; }
-  .donate-hero-overlay { padding: 24px 20px; }
-  .donate-hero-overlay h1 { font-size: 28px; }
+  .donate-hero-overlay { padding: 16px 20px 20px; }
+  .donate-hero-overlay h1 { font-size: 24px; margin-bottom: 6px; }
+  .donate-hero-overlay p { font-size: 13px; margin-bottom: 14px; }
   .shelter-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .shelter-info { padding: 12px; }
+  .shelter-info { padding: 10px; }
+  .shelter-actions { padding-top: 8px; }
   .shelter-info h3 { font-size: 13px; }
   .shelter-desc { font-size: 11px; }
   .shelter-stats { display: none; }
