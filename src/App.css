@@ -26,10 +26,9 @@ body {
   align-items: center;
   gap: 10px;
   text-decoration: none;
+  cursor: pointer;
 }
 
-.brand-icon { display: flex; align-items: center; justify-content: center; }
-.paw-logo-wrap { display: flex; align-items: center; justify-content: center; }
 
 .paw-img {
   width: 48px;
@@ -80,7 +79,6 @@ body {
 
 .nav-explore-wrap {
   position: relative;
-  padding-bottom: 8px;
 }
 
 .explore-dropdown {

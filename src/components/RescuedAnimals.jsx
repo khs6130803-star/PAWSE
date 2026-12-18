@@ -38,6 +38,7 @@ export default function RescuedAnimals() {
   const kind     = searchParams.get('kind')     ?? '전체'
   const sex      = searchParams.get('sex')      ?? '전체'
   const ageGroup = searchParams.get('ageGroup') ?? '전체'
+  const status   = searchParams.get('status')   ?? '전체'
   const page     = parseInt(searchParams.get('page') ?? '1')
 
   const setFilter = (key, value) => {
@@ -58,7 +59,7 @@ export default function RescuedAnimals() {
   }
 
   useEffect(() => {
-    const CACHE_KEY = 'pawse_rescued_v1'
+    const CACHE_KEY = 'pawse_rescued_v2'
     const CACHE_TTL = 10 * 60 * 1000 // 10분
 
     try {
@@ -73,13 +74,13 @@ export default function RescuedAnimals() {
     let cancelled = false
     const end = new Date()
     const start = new Date()
-    start.setMonth(start.getMonth() - 2)
+    start.setMonth(start.getMonth() - 6)
     const fmt = d => d.toISOString().slice(0,10).replace(/-/g,'')
 
     const params = new URLSearchParams({
       serviceKey: SERVICE_KEY,
       pageNo: 1,
-      numOfRows: 300,
+      numOfRows: 1000,
       _type: 'json',
       bgnde: fmt(start),
       endde: fmt(end),
@@ -122,6 +123,13 @@ export default function RescuedAnimals() {
       })
       .filter(a => sex === '전체' || (sex === '수컷' ? a.sexCd === 'M' : a.sexCd === 'F'))
       .filter(a => ageGroup === '전체' || getAgeGroup(a.age) === ageGroup)
+      .filter(a => {
+        if (status === '전체') return true
+        const s = String(a.processState ?? '')
+        if (status === '보호중') return s === '보호중' || s === ''
+        if (status === '종료') return s.startsWith('종료')
+        return true
+      })
       .sort((a, b) => String(b.happenDt ?? '').localeCompare(String(a.happenDt ?? '')))
   }, [animals, region, kind, sex, ageGroup])
 
@@ -180,6 +188,12 @@ export default function RescuedAnimals() {
           <span className="filter-label">나이</span>
           <select value={ageGroup} onChange={e => setFilter('ageGroup', e.target.value)}>
             {['전체', '1살 미만', '1-3살', '3-7살', '7살 이상'].map(g => <option key={g}>{g}</option>)}
+          </select>
+        </div>
+        <div className="filter-wrap">
+          <span className="filter-label">상태</span>
+          <select value={status} onChange={e => setFilter('status', e.target.value)}>
+            {['전체', '보호중', '종료'].map(s => <option key={s}>{s}</option>)}
           </select>
         </div>
         <button className="filter-reset" onClick={() => setSearchParams({}, { replace: true })}>초기화</button>

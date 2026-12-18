@@ -16,6 +16,39 @@ const NAV_MENU = [
   { label: 'ABOUT', path: '/about' },
 ]
 
+const SERVICE_KEY = 'f61d2ae78e929d06835924c1bba234545768f2b670d9fd3848058a7adef8c0a6'
+
+function prefetch(type) {
+  const CACHE_TTL = 10 * 60 * 1000
+  if (type === 'rescued') {
+    const cached = (() => { try { return JSON.parse(sessionStorage.getItem('pawse_rescued_v2') || 'null') } catch { return null } })()
+    if (cached && Date.now() - cached.ts < CACHE_TTL) return
+    const end = new Date(), start = new Date()
+    start.setMonth(start.getMonth() - 6)
+    const fmt = d => d.toISOString().slice(0,10).replace(/-/g,'')
+    const p = new URLSearchParams({ serviceKey: SERVICE_KEY, pageNo: 1, numOfRows: 1000, _type: 'json', bgnde: fmt(start), endde: fmt(end) })
+    fetch(`/api/1543061/abandonmentPublicService_v2/abandonmentPublic_v2?${p}`)
+      .then(r => r.json()).then(data => {
+        const items = data?.response?.body?.items?.item
+        const list = Array.isArray(items) ? items : items ? [items] : []
+        try { sessionStorage.setItem('pawse_rescued_v2', JSON.stringify({ ts: Date.now(), data: list.filter(a => a.popfile1) })) } catch {}
+      }).catch(() => {})
+  } else if (type === 'loss') {
+    const cached = (() => { try { return JSON.parse(sessionStorage.getItem('pawse_loss_v2') || 'null') } catch { return null } })()
+    if (cached && Date.now() - cached.ts < CACHE_TTL) return
+    const today = new Date(), past = new Date()
+    past.setMonth(past.getMonth() - 6)
+    const fmt = d => d.toISOString().slice(0,10).replace(/-/g,'')
+    const p = new URLSearchParams({ serviceKey: SERVICE_KEY, pageNo: 1, numOfRows: 1000, _type: 'json', bgnde: fmt(past), endde: fmt(today) })
+    fetch(`/api/1543061/lossInfoService/lossInfo?${p}`)
+      .then(r => r.json()).then(data => {
+        const items = data?.response?.body?.items?.item
+        const list = Array.isArray(items) ? items : items ? [items] : []
+        try { sessionStorage.setItem('pawse_loss_v2', JSON.stringify({ ts: Date.now(), data: list.filter(a => a.popfile) })) } catch {}
+      }).catch(() => {})
+  }
+}
+
 function App() {
   const navigate = useNavigate()
   const [exploreOpen, setExploreOpen] = useState(false)
@@ -26,12 +59,8 @@ function App() {
   return (
     <>
       <nav className="navbar">
-        <div className="nav-brand" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-          <div className="brand-icon">
-            <div className="paw-logo-wrap">
-              <img src={pawImg} alt="paw" className="paw-img" />
-            </div>
-          </div>
+        <div className="nav-brand" onClick={() => navigate('/')}>
+          <img src={pawImg} alt="paw" className="paw-img" />
           <span className="brand-name">PAWSE</span>
         </div>
         <div className="nav-actions">
@@ -96,7 +125,7 @@ function App() {
       </section>
 
       <section className="cards-section">
-        <div className="card">
+        <div className="card" onMouseEnter={() => prefetch('rescued')}>
           <div className="card-icon-wrap adopt">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="white"/>
@@ -107,7 +136,7 @@ function App() {
           <span className="card-link" onClick={() => navigate('/adopt')}>입양 동물 보기 →</span>
         </div>
 
-        <div className="card">
+        <div className="card" onMouseEnter={() => prefetch('loss')}>
           <div className="card-icon-wrap find">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
               <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" fill="white"/>

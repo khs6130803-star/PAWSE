@@ -58,7 +58,7 @@ export default function Animals() {
   }
 
   useEffect(() => {
-    const CACHE_KEY = 'pawse_loss_v1'
+    const CACHE_KEY = 'pawse_loss_v2'
     const CACHE_TTL = 10 * 60 * 1000 // 10분
 
     try {
@@ -73,13 +73,13 @@ export default function Animals() {
     let cancelled = false
     const today = new Date()
     const past = new Date()
-    past.setMonth(past.getMonth() - 3)
+    past.setMonth(past.getMonth() - 6)
     const fmt = d => d.toISOString().slice(0,10).replace(/-/g,'')
 
     const params = new URLSearchParams({
       serviceKey: SERVICE_KEY,
       pageNo: 1,
-      numOfRows: 300,
+      numOfRows: 1000,
       _type: 'json',
       bgnde: fmt(past),
       endde: fmt(today),

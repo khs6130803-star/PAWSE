@@ -1,18 +1,19 @@
 import { useNavigate } from 'react-router-dom'
 import pawImg from '../assets/paw.png'
 import './AboutPage.css'
+import './SubPage.css'
 
 export default function AboutPage() {
   const navigate = useNavigate()
 
   return (
     <div className="about-page">
-      <header className="about-header">
-        <div className="about-brand" onClick={() => navigate('/')}>
+      <header className="sub-header">
+        <div className="sub-brand" onClick={() => navigate('/')}>
           <img src={pawImg} alt="pawse" />
           <span>PAWSE</span>
         </div>
-        <button className="about-back-btn" onClick={() => navigate(-1)}>← 돌아가기</button>
+        <button className="sub-back-btn" onClick={() => navigate(-1)}>뒤로</button>
       </header>
 
       <main className="about-main">

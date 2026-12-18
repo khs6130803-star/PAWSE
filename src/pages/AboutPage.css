@@ -1,56 +1,8 @@
 .about-page {
   min-height: 100vh;
-  background: #fafaf8;
+  background: #f7f2ea;
 }
 
-.about-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 18px 40px;
-  background: #fff;
-  border-bottom: 1px solid #e8e4dc;
-  position: sticky;
-  top: 0;
-  z-index: 100;
-}
-
-.about-brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-}
-
-.about-brand img {
-  width: 28px;
-  height: 28px;
-  object-fit: contain;
-}
-
-.about-brand span {
-  font-family: 'Playfair Display', serif;
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 1px;
-  color: #1a1a1a;
-}
-
-.about-back-btn {
-  background: none;
-  border: 1px solid #c8c4b8;
-  border-radius: 20px;
-  padding: 6px 16px;
-  font-size: 14px;
-  color: #666;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.about-back-btn:hover {
-  border-color: #6b7c42;
-  color: #6b7c42;
-}
 
 .about-main {
   max-width: 760px;
@@ -235,9 +187,7 @@
 @media (max-width: 600px) {
   .about-values-grid { grid-template-columns: 1fr; }
   .about-hero h1 { font-size: 28px; }
-  .about-header { padding: 14px 20px; }
-
-  .about-data-head { display: none; }
+.about-data-head { display: none; }
 
   .about-data-row {
     grid-template-columns: 1fr;
