@@ -19,7 +19,7 @@ export default function Footer() {
           <span onClick={() => navigate('/report')}>제보하기</span>
           <span onClick={() => navigate('/about')}>ABOUT</span>
         </nav>
-        <p className="footer-copy">© 2024 PAWSE · 공공데이터 기반 유기동물 연결 플랫폼</p>
+        <p className="footer-copy">© {new Date().getFullYear()} PAWSE · 공공데이터 기반 유기동물 연결 플랫폼</p>
       </div>
     </footer>
   )
