@@ -371,6 +371,7 @@
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid #e8e0d0;
+  position: relative;
 }
 
 .shelter-img-wrap {

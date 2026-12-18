@@ -114,7 +114,26 @@ export default function RescuedAnimals() {
   const totalPages = Math.ceil(filtered.length / PAGE_SIZE)
   const paged = useMemo(() => filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), [filtered, page])
 
-  if (loading) return <div className="animals-status">불러오는 중...</div>
+  if (loading) return (
+    <section className="animals-section">
+      <div className="animals-header">
+        <h2>입양 대기 중인 아이들</h2>
+        <p>공공데이터 기반 실시간 보호동물 정보입니다.</p>
+      </div>
+      <div className="animals-grid">
+        {Array.from({ length: 12 }).map((_, i) => (
+          <div className="animal-card skeleton-card" key={i}>
+            <div className="skeleton skeleton-img" />
+            <div className="animal-info">
+              <div className="skeleton skeleton-title" />
+              <div className="skeleton skeleton-line" />
+              <div className="skeleton skeleton-line short" />
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+  )
   if (error)   return <div className="animals-status">{error}</div>
 
   return (

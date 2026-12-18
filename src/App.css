@@ -80,19 +80,25 @@ body {
 
 .nav-explore-wrap {
   position: relative;
+  padding-bottom: 8px;
 }
 
 .explore-dropdown {
   position: absolute;
-  top: calc(100% + 6px);
+  top: 100%;
   right: 0;
+  padding-top: 4px;
+  background: transparent;
+  z-index: 100;
+}
+
+.explore-dropdown-inner {
   background: #fff;
   border: 1px solid #e8e0d0;
   border-radius: 12px;
   box-shadow: 0 8px 24px rgba(0,0,0,0.1);
   min-width: 140px;
   overflow: hidden;
-  z-index: 100;
 }
 
 .explore-item {
@@ -338,12 +344,46 @@ body {
   .card { flex: 1 1 calc(50% - 10px); }
 }
 
+/* ───── 햄버거 & 모바일 메뉴 ───── */
+.hamburger-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-menu {
+  display: none;
+  flex-direction: column;
+  background: #fff;
+  border-bottom: 1px solid #e8e0d0;
+  position: sticky;
+  top: 60px;
+  z-index: 90;
+}
+
+.mobile-menu-item {
+  padding: 16px 24px;
+  font-size: 15px;
+  color: #333;
+  cursor: pointer;
+  border-bottom: 1px solid #f0ebe0;
+  transition: background 0.12s;
+}
+.mobile-menu-item:last-child { border-bottom: none; }
+.mobile-menu-item:hover { background: #f7f2ea; color: #6b7c42; }
+
 /* ───── 모바일 ───── */
 @media (max-width: 768px) {
-  .navbar { padding: 0 16px; height: auto; flex-wrap: wrap; gap: 12px; padding-top: 14px; padding-bottom: 14px; }
+  .navbar { padding: 0 16px; height: 60px; }
   .nav-links { display: none; }
-  .nav-actions { gap: 8px; }
-  .btn-volunteer, .btn-nav-donate { padding: 7px 12px; font-size: 13px; }
+  .nav-actions { display: none; }
+  .hamburger-btn { display: flex; }
+  .mobile-menu { display: flex; }
   .hero { flex-direction: column; padding: 36px 16px 48px; gap: 32px; }
   .hero-left h1 { font-size: 36px; }
   .hero-right img { height: 300px; }

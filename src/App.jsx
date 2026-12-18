@@ -11,9 +11,18 @@ const EXPLORE_ITEMS = [
   { label: '후원하기', path: '/donate' },
 ]
 
+const NAV_MENU = [
+  { label: 'ABOUT', path: '/about' },
+  ...EXPLORE_ITEMS.map(i => ({ label: i.label, path: i.path })),
+  { label: '제보하기', path: '/report' },
+]
+
 function App() {
   const navigate = useNavigate()
   const [exploreOpen, setExploreOpen] = useState(false)
+  const [mobileOpen, setMobileOpen] = useState(false)
+
+  const goTo = (path) => { navigate(path); setMobileOpen(false); setExploreOpen(false) }
 
   return (
     <>
@@ -36,17 +45,36 @@ function App() {
             <button className="nav-text-btn" onClick={() => setExploreOpen(o => !o)}>EXPLORE</button>
             {exploreOpen && (
               <div className="explore-dropdown">
-                {EXPLORE_ITEMS.map(item => (
-                  <div key={item.path} className="explore-item" onClick={() => { navigate(item.path); setExploreOpen(false) }}>
-                    {item.label}
-                  </div>
-                ))}
+                <div className="explore-dropdown-inner">
+                  {EXPLORE_ITEMS.map(item => (
+                    <div key={item.path} className="explore-item" onClick={() => { navigate(item.path); setExploreOpen(false) }}>
+                      {item.label}
+                    </div>
+                  ))}
+                </div>
               </div>
             )}
           </div>
           <button className="btn-report" onClick={() => navigate('/report')}>제보하기 ↗</button>
         </div>
+        <button className="hamburger-btn" onClick={() => setMobileOpen(o => !o)} aria-label="메뉴">
+          {mobileOpen
+            ? <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><line x1="4" y1="4" x2="18" y2="18" stroke="#333" strokeWidth="2.2" strokeLinecap="round"/><line x1="18" y1="4" x2="4" y2="18" stroke="#333" strokeWidth="2.2" strokeLinecap="round"/></svg>
+            : <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><line x1="3" y1="6" x2="19" y2="6" stroke="#333" strokeWidth="2" strokeLinecap="round"/><line x1="3" y1="11" x2="19" y2="11" stroke="#333" strokeWidth="2" strokeLinecap="round"/><line x1="3" y1="16" x2="19" y2="16" stroke="#333" strokeWidth="2" strokeLinecap="round"/></svg>
+          }
+        </button>
       </nav>
+
+      {mobileOpen && (
+        <div className="mobile-menu">
+          {NAV_MENU.map(item => (
+            <div key={item.path} className="mobile-menu-item" onClick={() => goTo(item.path)}>
+              {item.label}
+            </div>
+          ))}
+        </div>
+      )}
+
 
       <section className="hero">
         <div className="hero-left">

@@ -14,7 +14,7 @@
   border-bottom: 1px solid #e8e0d0;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 100;
 }
 
 .vol-brand {
@@ -287,6 +287,7 @@
   background: #fff;
   border-radius: 16px;
   padding: 22px 20px;
+  overflow: hidden;
   border: 1px solid #e8ede0;
   display: flex;
   flex-direction: column;
@@ -387,7 +388,11 @@
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
 }
+.vol-filter-chips::-webkit-scrollbar { display: none; }
 
 .vol-chip {
   background: #f5f1ea;
@@ -414,6 +419,7 @@
   background: #fff;
   border-radius: 18px;
   padding: 28px;
+  overflow: hidden;
   border: 1px solid #e8ede0;
   display: flex;
   flex-direction: column;
@@ -552,14 +558,15 @@
   .vol-org-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
   .vol-live-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .vol-filter-group { flex-direction: column; align-items: flex-start; }
+  .vol-filter-chips { flex-wrap: nowrap; }
   .vol-register-banner { padding: 24px 20px; }
   .vol-register-content { flex-direction: column; gap: 12px; }
 
   /* 실시간봉사 카드 컴팩트 */
-  .vol-live-card { padding: 12px 12px; }
-  .vol-live-title { font-size: 12px; }
+  .vol-live-card { padding: 10px; display: flex; flex-direction: column; }
+  .vol-live-title { font-size: 12px; flex: 1; }
   .vol-live-meta span { font-size: 11px; }
-  .vol-live-btn { padding: 7px; font-size: 11px; }
+  .vol-live-btn { padding: 7px; font-size: 11px; margin: 8px -10px -10px; }
 
   /* 동물보호단체 카드 컴팩트 */
   .vol-org-card { padding: 14px 14px; }

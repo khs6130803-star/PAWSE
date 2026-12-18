@@ -1,0 +1,56 @@
+.nf-page {
+  min-height: 100vh;
+  background: #f7f2ea;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nf-content {
+  text-align: center;
+  padding: 40px 24px;
+}
+
+.nf-paw {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  opacity: 0.4;
+  margin-bottom: 24px;
+}
+
+.nf-content h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 96px;
+  font-weight: 400;
+  color: #6b7c42;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.nf-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #2c2c1e;
+  margin-bottom: 8px;
+}
+
+.nf-desc {
+  font-size: 15px;
+  color: #888;
+  margin-bottom: 32px;
+}
+
+.nf-content button {
+  background: #6b7c42;
+  color: #fff;
+  border: none;
+  border-radius: 24px;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.nf-content button:hover { background: #59692f; }

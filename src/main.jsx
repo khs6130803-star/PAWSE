@@ -11,6 +11,7 @@ import VolunteerPage from './pages/VolunteerPage.jsx'
 import DonatePage from './pages/DonatePage.jsx'
 import AboutPage from './pages/AboutPage.jsx'
 import ReportPage from './pages/ReportPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
 import FeedbackWidget from './components/FeedbackWidget.jsx'
 
 createRoot(document.getElementById('root')).render(
@@ -26,6 +27,7 @@ createRoot(document.getElementById('root')).render(
         <Route path="/report" element={<ReportPage />} />
         <Route path="/animal/:lossNo" element={<AnimalDetail />} />
         <Route path="/rescue/:desertionNo" element={<RescueDetail />} />
+        <Route path="*" element={<NotFoundPage />} />
       </Routes>
       <FeedbackWidget />
     </BrowserRouter>
